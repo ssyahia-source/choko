@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dolcino - Quand le gâteau devient design</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<style>
+/* RESET ET BASES */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Lato', sans-serif; }
+body { background-color: #fff8f0; color: #3a2f2f; line-height: 1.6; scroll-behavior: smooth; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+
+/* ANIMATIONS */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* HEADER */
+header {
+    background-color: #5c3a21;
+    color: #fff;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(92, 58, 33, 0.2);
+}
+header.scrolled {
+    background-color: #4a2c19;
+    padding: 15px 10%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2em;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    font-weight: 800;
+}
+header h1:hover {
+    color: #f4c27d;
+    transform: scale(1.05);
+}
+nav a {
+    margin-left: 25px;
+    font-weight: bold;
+    transition: color 0.3s;
+    font-size: 1.1em;
+    position: relative;
+    padding: 5px 0;
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #f4c27d;
+    transition: width 0.3s;
+}
+nav a:hover::after {
+    width: 100%;
+}
+nav a:hover {
+    color: #f4c27d;
+}
+
+/* HERO SECTION - AMÉLIORÉ */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.4)), 
+                url('images/fond.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    min-height: 85vh;
+
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+.hero-content.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8em;
+    margin-bottom: 25px;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+    animation: fadeInDown 1s ease-out;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.hero p {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.hero button {
+    padding: 18px 40px;
+    font-size: 1.1em;
+    background-color: #f4c27d;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    color: #5c3a21;
+    box-shadow: 0 6px 15px rgba(244, 194, 125, 0.3);
+}
+.hero button:hover {
+    background-color: #e6b15b;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(244, 194, 125, 0.4);
+}
+.hero .secondary-btn {
+    background-color: transparent;
+    border: 2px solid #f4c27d;
+    color: #f4c27d;
+}
+.hero .secondary-btn:hover {
+    background-color: rgba(244, 194, 125, 0.1);
+}
+
+/* SECTIONS GÉNÉRALES */
+/* SECTIONS GÉNÉRALES */
+section {
+    padding: 90px 10%;
+}
+
+/* SECTION NOS CREATIONS AVEC FOND */
+#creations {
+    background: linear-gradient(rgba(255, 248, 240, 0.85), rgba(255, 248, 240, 0.9)), 
+                url('images/fond2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Effet parallaxe comme le hero */
+}
+
+h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8em;
+    /* ... reste du code ... */
+}
+h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8em;
+    text-align: center;
+    margin-bottom: 60px;
+    color: #5c3a21;
+    position: relative;
+    font-weight: 800;
+}
+h2.section-title::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(to right, #f4c27d, #5c3a21);
+    margin: 15px auto 0;
+    border-radius: 3px;
+}
+
+/* FILTRES */
+.filter-buttons {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.filter-buttons button {
+    margin: 0 10px 15px 0;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    background-color: #f4c27d;
+    color: #5c3a21;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.05em;
+    box-shadow: 0 4px 10px rgba(244, 194, 125, 0.3);
+}
+.filter-buttons button:hover, .filter-buttons button.active {
+    background-color: #e6b15b;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(244, 194, 125, 0.4);
+}
+
+/* PRODUITS - CARTES AMÉLIORÉES */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+.product-card {
+    background-color: #fff5eb;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding-bottom: 85px; /* Espace pour le bouton */
+    transition: transform 0.4s, box-shadow 0.4s;
+    position: relative;
+    opacity: 0;
+    transform: translateY(50px);
+    cursor: pointer;
+    animation: fadeInUp 0.6s ease-out forwards;
+    animation-delay: calc(var(--order) * 0.1s);
+}
+.product-card.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.product-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+.product-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-bottom: 5px solid #f4c27d;
+    transition: transform 0.5s;
+}
+.product-card:hover img {
+    transform: scale(1.08);
+}
+.product-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 20px 0 12px 0;
+    color: #5c3a21;
+    font-size: 1.5em;
+    padding: 0 15px;
+}
+.product-card p {
+    padding: 0 20px;
+    font-size: 0.95em;
+    color: #666;
+    min-height: 60px;
+}
+.product-card .price {
+    color: #5c3a21;
+    font-weight: bold;
+    font-size: 1.5em;
+    margin: 15px 0;
+    display: block;
+    font-family: 'Lato', sans-serif;
+}
+.product-card .price::before {
+    content: "Dt";
+    font-size: 0.9em;
+    margin-right: 2px;
+}
+.product-card .icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.8em;
+    color: #f4c27d;
+    opacity: 0;
+    transition: opacity 0.3s;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.product-card:hover .icon {
+    opacity: 1;
+}
+.product-card .order-btn {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #5c3a21;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    width: 80%;
+    opacity: 0;
+    transition: opacity 0.3s, background 0.3s;
+    font-size: 1.05em;
+    box-shadow: 0 4px 10px rgba(92, 58, 33, 0.3);
+}
+.product-card:hover .order-btn {
+    opacity: 1;
+}
+.product-card .order-btn:hover {
+    background: #f4c27d;
+    color: #5c3a21;
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 6px 15px rgba(92, 58, 33, 0.4);
+}
+
+/* LIGHTBOX */
+#lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+#lightbox img {
+    max-width: 85%;
+    max-height: 75%;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(244, 194, 125, 0.2);
+}
+#lightbox .caption {
+    color: #fff;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.3em;
+    max-width: 600px;
+    padding: 0 20px;
+}
+
+/* SECTION SIGNATURE - AMÉLIORÉE */
+#signature {
+    background: linear-gradient(135deg, #fff5eb 0%, #f8e9d6 100%);
+    position: relative;
+    overflow: hidden;
+}
+#signature::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(244, 194, 125, 0.15);
+    border-radius: 50%;
+    z-index: 0;
+}
+#signature::after {
+    content: "";
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 300px;
+    height: 300px;
+    background: rgba(92, 58, 33, 0.1);
+    border-radius: 50%;
+    z-index: 0;
+}
+.signature {
+    background: white;
+    border-radius: 25px;
+    padding: 50px;
+    box-shadow: 0 15px 40px rgba(92, 58, 33, 0.15);
+    border: 3px dashed #f4c27d;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+.signature.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.signature img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    border: 5px solid #f4c27d;
+    transition: transform 0.4s;
+}
+.signature img:hover {
+    transform: scale(1.03);
+}
+.signature h3 {
+    color: #5c3a21;
+    font-size: 2.4em;
+    margin: 20px 0 15px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+}
+.signature > p {
+    font-size: 1.2em;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+}
+.signature .signature-price {
+    font-size: 2em;
+    color: #5c3a21;
+    font-weight: bold;
+    margin: 20px 0;
+}
+.signature .signature-btn {
+    background: #f4c27d;
+    color: #5c3a21;
+    border: none;
+    padding: 16px 45px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    box-shadow: 0 6px 15px rgba(244, 194, 125, 0.4);
+}
+.signature .signature-btn:hover {
+    background: #e6b15b;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(244, 194, 125, 0.5);
+}
+
+/* SECTION À PROPOS */
+.about {
+    background-color: #fff5eb;
+    border-radius: 25px;
+    padding: 50px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.about.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.about p {
+    font-size: 1.3em;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #555;
+}
+
+/* SECTION CONTACT - AVEC FORMULAIRE */
+.contact {
+    background-color: #fff5eb;
+    border-radius: 25px;
+    padding: 50px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.contact.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+.contact-info p {
+    font-size: 1.2em;
+    padding: 15px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+.contact-info p:hover {
+    transform: translateY(-5px);
+}
+.contact-info i {
+    color: #f4c27d;
+    margin-right: 10px;
+    font-size: 1.3em;
+}
+
+/* FORMULAIRE DE CONTACT */
+.contact-form {
+    display: grid;
+    gap: 20px;
+    max-width: 600px;
+    margin: 40px auto 0;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+.contact-form h3 {
+    text-align: center;
+    color: #5c3a21;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+.contact-form input,
+.contact-form textarea {
+    padding: 16px;
+    border: 2px solid #f4c27d;
+    border-radius: 12px;
+    font-size: 1.05em;
+    transition: border 0.3s;
+    background: #fffaf5;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #5c3a21;
+    outline: none;
+    background: white;
+}
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+.contact-form button {
+    background: #5c3a21;
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.1em;
+    margin-top: 10px;
+}
+.contact-form button:hover {
+    background: #f4c27d;
+    color: #5c3a21;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(92, 58, 33, 0.2);
+}
+
+/* RÉSEAUX SOCIAUX */
+.social-links {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(92, 58, 33, 0.1);
+}
+.social-links a {
+    display: inline-block;
+    margin: 0 15px;
+    font-size: 1.8em;
+    color: #5c3a21;
+    transition: all 0.3s;
+    background: white;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.social-links a:hover {
+    color: #f4c27d;
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* FOOTER */
+footer {
+    background-color: #5c3a21;
+    color: #fff;
+    text-align: center;
+    padding: 40px 10%;
+    margin-top: 60px;
+}
+footer p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+footer .copyright {
+    margin-top: 15px;
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .hero h2 { font-size: 3em; }
+    section { padding: 70px 5%; }
+    header, footer { padding-left: 5%; padding-right: 5%; }
+}
+@media (max-width: 768px) {
+    header { flex-direction: column; text-align: center; padding: 15px 5%; }
+    nav { margin-top: 15px; }
+    nav a { margin: 0 10px; display: inline-block; }
+    .hero { padding: 80px 20px; min-height: 70vh; }
+    .hero h2 { font-size: 2.5em; }
+    .hero p { font-size: 1.2em; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .hero button { width: 100%; max-width: 300px; }
+    .products { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .signature, .about, .contact { padding: 30px; }
+    h2.section-title { font-size: 2.2em; }
+    .contact-form { padding: 25px; }
+    .product-card .order-btn { opacity: 1; } /* Bouton toujours visible sur mobile */
+}
+@media (max-width: 480px) {
+    .hero h2 { font-size: 2em; }
+    .hero p { font-size: 1.1em; }
+    .filter-buttons button { padding: 10px 20px; font-size: 0.95em; }
+    .product-card { padding-bottom: 90px; }
+    .social-links a { margin: 0 10px; width: 50px; height: 50px; line-height: 50px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dolcino</h1>
+  <nav>
+    <a href="#creations">Nos Créations</a>
+    <a href="#signature">Produit Signature</a>
+    <a href="#about">À propos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Quand le gâteau devient design</h2>
+    <p>Bienvenue chez Dolcino, où chaque gâteau est une œuvre d'art. Laissez-vous séduire par la créativité et le goût unique de nos pâtisseries design.</p>
+    <div class="hero-buttons">
+      <button onclick="document.getElementById('creations').scrollIntoView({behavior:'smooth'});">Découvrir nos créations</button>
+      <button class="secondary-btn" onclick="document.getElementById('signature').scrollIntoView({behavior:'smooth'});">Produit Signature</button>
+    </div>
+  </div>
+</section>
+
+<section id="creations">
+  <h2 class="section-title">Nos Créations</h2>
+  <div class="filter-buttons">
+    <button class="active" data-filter="all">Tous</button>
+    <button data-filter="gateaux">Biscuits Anglais</button>
+    <button data-filter="cookies">Cookies</button>
+    <button data-filter="chocolats">Biscuits Francais</button>
+  </div>
+  <div class="products">
+    <!-- Gâteaux -->
+    <div class="product-card" data-category="gateaux" data-name="Nuage Cacao" data-desc="Soufflé léger au chocolat avec cœur fondant vanille" data-img="https://images.unsplash.com/photo-1605477139363-c17de4b25b33?auto=format&fit=crop&w=800&q=80" style="--order: 1;">
+      <i class="fas fa-heart icon"></i>
+       <img src="images/Scones Anglais.jpg" alt="cola1">
+      <h3>Scones Anglais</h3>
+      <p>Soufflé léger au chocolat avec cœur fondant vanille.</p>
+      <span class="price">24,99</span>
+      <button class="order-btn" onclick="commander('Nuage Cacao')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="gateaux" data-name="Paris Délice" data-desc="Pâte à choux praliné pistache, revisité avec élégance" data-img="https://images.unsplash.com/photo-1565958011705-44a32f0f3ddf?auto=format&fit=crop&w=800&q=80" style="--order: 2;">
+      <i class="fas fa-star icon"></i>
+      <img src="images/hobnobs chocolat.jpg" alt="cola1">
+      <h3>Hobnobs Chocolat</h3>
+      <p>Il s'agit d'une célèbre marque de biscuits aux flocons d'avoine. Idéal pour le "tea time"..</p>
+      <span class="price">29,50</span>
+      <button class="order-btn" onclick="commander('Paris Délice')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="gateaux" data-name="Tarte Fruits Rouges" data-desc="Tarte design aux fruits rouges frais, pâte sablée délicate" data-img="https://images.unsplash.com/photo-1617196037204-3b2e29a2f1d1?auto=format&fit=crop&w=800&q=80" style="--order: 3;">
+      <i class="fas fa-heart icon"></i>
+      <img src="images/Easter Anglais.jpg" alt="cola1">
+      <h3>Easter Anglais</h3>
+      <p>De délicieux petits gâteaux aux raisins secs et au citron que l’on déguste à Pâques, jusque dans la famille royale !
+
+En savoir plus : https://www.iloveenglish.com/fun/recette-en-anglais-easter-biscuits</p>
+      <span class="price">22,50</span>
+      <button class="order-btn" onclick="commander('Tarte Fruits Rouges')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="gateaux" data-name="Cheesecake Vanille" data-desc="Cheesecake crémeux à la vanille avec coulis de fruits" data-img="https://images.unsplash.com/photo-1606755962774-1a9ff6fda7f0?auto=format&fit=crop&w=800&q=80" style="--order: 4;">
+      <i class="fas fa-star icon"></i>
+     <img src="images/Buns Anglais.jpg" alt="cola1">
+      <h3>Buns Anglais</h3>
+      <p>ce type de petits gâteaux qu’on peut manger à toutes les heures.</p>
+      <span class="price">26,75</span>
+      <button class="order-btn" onclick="commander('Cheesecake Vanille')">Commander</button>
+    </div>
+
+    
+    <!-- Cookies -->
+    <div class="product-card" data-category="cookies" data-name="Cookie Croquant-Fondant" data-desc="Cookie artisanal aux pépites généreuses, doré à souhait" data-img="https://images.unsplash.com/photo-1603133872873-9f2f3c77f4e5?auto=format&fit=crop&w=800&q=80" style="--order: 6;">
+      <i class="fas fa-gift icon"></i>
+      <img src="images/Cookies double.jpg" alt="cola1">
+      <h3>Cookie Croquant-Fondant</h3>
+      <p>Cookie artisanal aux pépites généreuses, doré à souhait.</p>
+      <span class="price">3,50</span>
+      <button class="order-btn" onclick="commander('Cookie Croquant-Fondant')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="cookies" data-name="Cookie Choco-Noisette" data-desc="Cookie gourmand au chocolat et noisettes" data-img="https://images.unsplash.com/photo-1603133872873-9f2f3c77f4e5?auto=format&fit=crop&w=800&q=80" style="--order: 7;">
+      <i class="fas fa-gift icon"></i>
+     <img src="images/Cookies croquant.jpg" alt="cola1">
+      <h3>Cookie Choco-Noisette</h3>
+      <p>Cookie gourmand au chocolat et noisettes.</p>
+      <span class="price">3,75</span>
+      <button class="order-btn" onclick="commander('Cookie Choco-Noisette')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="cookies" data-name="Cookie Avoine" data-desc="Cookie à l'avoine, sain et délicieux" data-img="https://images.unsplash.com/photo-1599785209707-85b5a2d5d7d2?auto=format&fit=crop&w=800&q=80" style="--order: 8;">
+      <i class="fas fa-gift icon"></i>
+      <img src="images/Cookies choco.jpg" alt="cola1">
+      <h3>Cookie Avoine</h3>
+      <p>Cookie à l'avoine, sain et délicieux.</p>
+      <span class="price">3,25</span>
+      <button class="order-btn" onclick="commander('Cookie Avoine')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="cookies" data-name="Cookie Double Choco" data-desc="Cookie extra chocolaté, double dose de plaisir" data-img="https://images.unsplash.com/photo-1617196029870-2f5a1f6c7fef?auto=format&fit=crop&w=800&q=80" style="--order: 9;">
+      <i class="fas fa-gift icon"></i>
+       <img src="images/Cookies avoine.jpg" alt="cola1">
+      <h3>Cookie Double Choco</h3>
+      <p>Cookie extra chocolaté, double dose de plaisir.</p>
+      <span class="price">4,00</span>
+      <button class="order-btn" onclick="commander('Cookie Double Choco')">Commander</button>
+    </div>
+
+    <!-- Chocolats -->
+    <div class="product-card" data-category="chocolats" data-name="Chocolat Fondant" data-desc="Ganache intense et fondante pour les amateurs de chocolat" data-img="https://images.unsplash.com/photo-1605477139363-c17de4b25b33?auto=format&fit=crop&w=800&q=80" style="--order: 10;">
+      <i class="fas fa-candy-cane icon"></i>
+      <img src="images/Eclaire Francais.jpg" alt="cola1">
+      <h3>L’éclair </h3>
+      <p>L’éclair tire son nom de pouvoir le manger en un éclair ! Cette  pâtisserie est composée de pâte à choux allongée, de crème pâtissière, avec en touche de fin un délicieux glaçage</p>
+      <span class="price">8,50</span>
+      <button class="order-btn" onclick="commander('Chocolat Fondant')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="chocolats" data-name="Truffe Noire" data-desc="Truffe au chocolat noir intense, fondante" data-img="https://images.unsplash.com/photo-1599785209707-12c3a2d5d7d3?auto=format&fit=crop&w=800&q=80" style="--order: 11;">
+      <i class="fas fa-candy-cane icon"></i>
+      <img src="images/Palmier Francais.jpg" alt="cola1">
+      <h3>Palmier Francais</h3>
+      <p>L’une des pâtisseries françaises les plus traditionnelles est le Palmier, qui date du début des années 1900. Il sont également appelées  « cœurs de palmier » ou même « oreilles d’éléphant » !
+
+Une expertise technologique approfondie !
+
+
+.</p>
+      <span class="price">9,25</span>
+      <button class="order-btn" onclick="commander('Truffe Noire')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="chocolats" data-name="Chocolat Lait Caramel" data-desc="Chocolat au lait et caramel croquant" data-img="https://images.unsplash.com/photo-1603133872873-12f5a2c7f4e6?auto=format&fit=crop&w=800&q=80" style="--order: 12;">
+      <i class="fas fa-candy-cane icon"></i>
+       <img src="images/Cuillere Francais.jpg" alt="cola1">
+      <h3>Cuillere Francaise</h3>
+      <p>Le biscuit cuiller se prépare à se parer de sa plus belle robe pour impressionner vos convives..</p>
+      <span class="price">8,75</span>
+      <button class="order-btn" onclick="commander('Chocolat Lait Caramel')">Commander</button>
+    </div>
+
+    <div class="product-card" data-category="chocolats" data-name="Chocolat Blanc Framboise" data-desc="Chocolat blanc avec framboises fraîches" data-img="https://images.unsplash.com/photo-1617196037200-3b2e29a2f1d2?auto=format&fit=crop&w=800&q=80" style="--order: 13;">
+      <i class="fas fa-candy-cane icon"></i>
+      <img src="images/carolus Francais.jpg" alt="cola1">
+      <h3>Carolus Francais</h3>
+      <p>Biscuit sablé d’un artisan pâtissier</p>
+      <span class="price">9,50</span>
+      <button class="order-btn" onclick="commander('Chocolat Blanc Framboise')">Commander</button>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <div>
+    <img src="" alt="">
+    <div class="caption"></div>
+  </div>
+</div>
+
+<section id="signature">
+  <h2 class="section-title">Notre Produit Signature</h2>
+  <div class="signature">
+    <img src="images/le coeur.jpg" alt="cola1">
+    <h3>Le Cœur Dolcino</h3>
+    <p>Une création exclusive : gâteau multi-couches chocolat noir et fruits rouges, avec une décoration design en or comestible. Une expérience gustative unique qui marie l'intensité du cacao et la fraîcheur des baies.</p>
+    <div class="signature-price">49,99 Dt</div>
+    <button class="signature-btn" onclick="commander('Cœur Dolcino - Produit Signature')">Commander ce produit signature</button>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">À propos de Dolcino</h2>
+  <div class="about">
+    <p>Dolcino, c'est la passion du design pâtissier et de la gourmandise raffinée. Fondée en 2020, notre maison combine l'art de la pâtisserie française et Anglaise avec des designs modernes et audacieux. Chaque création est pensée pour émerveiller vos yeux et éveiller vos papilles, avec des ingrédients de première qualité sélectionnés avec soin.</p>
+    <p>Notre philosophie : transformer chaque moment en une expérience sensorielle mémorable, où l'esthétique rencontre l'excellence gustative.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contactez-nous</h2>
+  <div class="contact">
+    <div class="contact-info">
+      <p><i class="fas fa-map-marker-alt"></i> <strong>Adresse :</strong> 06, Rue Donquichot, Hammam Chat, Tunisie</p>
+      <p><i class="fas fa-phone"></i> <strong>Téléphone :</strong> +216 20 90 15 96</p>
+      <p><i class="fas fa-envelope"></i> <strong>Email :</strong> contact@dolcino.com</p>
+      <p><i class="fas fa-clock"></i> <strong>Horaires :</strong> Lundi - Samedi : 9h-19h</p>
+    </div>
+    
+    <div class="contact-form">
+      <h3>Envoyez-nous un message</h3>
+      <input type="text" placeholder="Votre nom complet" required>
+      <input type="email" placeholder="Votre adresse email" required>
+      <input type="tel" placeholder="Votre numéro de téléphone">
+      <textarea placeholder="Votre message... Parlez-nous de votre événement, commande spéciale ou demande particulière" rows="5" required></textarea>
+      <button type="submit">Envoyer le message</button>
+    </div>
+    
+    <div class="social-links">
+      <p>Suivez-nous sur les réseaux sociaux</p>
+      <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Dolcino - Quand le gâteau devient design</p>
+  <p class="copyright">© 2025 Tous droits réservés | Site créé avec passion pour les gourmands exigeants</p>
+</footer>
+
+<script>
+// Observer pour les animations d'apparition
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+        }
+    });
+}, { threshold: 0.15 });
+
+// Observer les éléments
+document.querySelectorAll('.hero-content, .product-card, .signature, .about, .contact').forEach(el => {
+    observer.observe(el);
+});
+
+// Header qui change au scroll
+window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Filtrage des produits
+const filterButtons = document.querySelectorAll('.filter-buttons button');
+const products = document.querySelectorAll('.product-card');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.getAttribute('data-filter');
+        
+        products.forEach(p => {
+            if (filter === 'all' || p.getAttribute('data-category') === filter) {
+                p.style.display = 'block';
+                setTimeout(() => p.classList.add('active'), 50);
+            } else {
+                p.style.display = 'none';
+                p.classList.remove('active');
+            }
+        });
+    });
+});
+
+// Lightbox pour les produits
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+const lightboxCaption = lightbox.querySelector('.caption');
+
+products.forEach(p => {
+    p.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('order-btn')) {
+            lightbox.style.display = 'flex';
+            lightboxImg.src = p.getAttribute('data-img');
+            lightboxCaption.textContent = p.getAttribute('data-name') + ' - ' + p.getAttribute('data-desc');
+        }
+    });
+});
+
+lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
+
+// Fonction pour commander
+function commander(nomProduit) {
+    alert(`Commande : ${nomProduit}\n\nMerci pour votre intérêt ! Nous vous contacterons dans les plus brefs délais pour finaliser votre commande.`);
+    // En production, rediriger vers un formulaire de commande ou panier
+    // window.location.href = `/commande?produit=${encodeURIComponent(nomProduit)}`;
+}
+
+// Gestion du formulaire de contact
+document.querySelector('.contact-form button').addEventListener('click', function(e) {
+    e.preventDefault();
+    const nom = document.querySelector('.contact-form input[type="text"]').value;
+    if (nom.trim() === '') {
+        alert('Veuillez entrer votre nom');
+        return;
+    }
+    
+    alert('Merci ' + nom + ' ! Votre message a été envoyé.\nNous vous répondrons dans les 24 heures.');
+    document.querySelector('.contact-form').reset();
+});
+
+// Animation d'apparition des produits avec délai
+document.querySelectorAll('.product-card').forEach((card, index) => {
+    card.style.setProperty('--order', index);
+});
+
+// Effet de parallaxe léger sur le hero
+window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        hero.style.backgroundPositionY = scrolled * 0.5 + 'px';
+    }
+});
+</script>
+</body>
+</html>
